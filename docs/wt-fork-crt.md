@@ -5,6 +5,19 @@
 
 ---
 
+## 0. 仓库归属（2026-11-02 定）
+
+- **本仓库 `magi-terminal`**：保持原有定位 —— 只做 CRT 效果（shader / 字体 / 安装脚本），**不改 Windows Terminal 源码**。
+- **全窗 CRT 化（本文描述的 fork 线）**：走**独立仓库**，不并入本仓库。本文档随迁。
+- 待办：新仓库建好后把 `docs/wt-fork-crt.md` 迁过去；本仓库 README 加一行指路。
+- **仓库名：`CRT-terminal`**（把 `xuzhunzhi/terminal` 改名而来，fork 关系保留）。不强调 magi —— magi 只是默认配置/主题。
+- ✅ 2026-11-02 改名完成：GitHub `xuzhunzhi/CRT-terminal`（仍是 `microsoft/terminal` 的 fork），
+  本地 remote 已同步，`main` = `703ef7f`。
+- **路线变更**：原"侧边栏 = 终端 pane + shader"方案被取代，改为**整窗自绘前端**，
+  见 `docs/crt-frontend-plan.md`（v2，评审后修订）。本文 §4 的设计保留作备选。
+
+---
+
 ## 1. 目标
 
 **整个窗口看起来就是一台 CRT 显示器。**
@@ -29,18 +42,21 @@
 
 ---
 
-## 2. 当前状态（2026-11-02 17:00）
+## 2. 当前状态（2026-11-02 22:00）
 
 | 项 | 状态 |
 |---|---|
-| Fork | ✅ `xuzhunzhi/terminal`（fork 自 `microsoft/terminal`） |
+| Fork | ✅ `xuzhunzhi/CRT-terminal`（原 `xuzhunzhi/terminal`，2026-11-02 19:2x 改名；fork 自 `microsoft/terminal`） |
 | 本地克隆 | ✅ `C:\Users\XuZhunzhi\terminal`（`--depth 1`，main） |
 | 编译工具链 | ✅ MSVC 14.51.36231 / SDK 10.0.26100.0 / MSBuild 18 |
 | vcpkg | ✅ 已装（VS Installer 组件 `Microsoft.VisualStudio.Component.Vcpkg`，装在 `...\18\BuildTools\VC\vcpkg`） |
-| ATL / MFC | ❌ **未装**（`VC\Tools\MSVC\14.51.36231\atlmfc` 不存在），见 §6.4 |
-| 首次完整编译 | 🔄 见 §6.3（vcpkg 依赖阶段） |
-| 侧边栏方案 | ✅ 已定：终端 pane 方案（§4） |
+| ATL / MFC | ✅ 2026-11-02 19:42 装好（`VC\Tools\MSVC\14.51.36231\atlmfc\include\atlbase.h` 存在），见 §6.4 |
+| 首次完整编译 | ✅ 2026-11-02 19:59 成功（约 15 分钟，`BUILD_EXIT=0`，git 干净）：`src\cascadia\CascadiaPackage\AppPackages\CascadiaPackage_0.0.1.0_x64_Test\CascadiaPackage_0.0.1.0_x64.msix`（6.9 MB） |
+| 运行验证 | ✅ 2026-11-02 20:57 直接跑 exe 会崩（0xc0000409，缺包身份）；改用 loose 注册：`Add-AppxPackage -Register src\cascadia\CascadiaPackage\bin\x64\Release\AppxManifest.xml`，包名 `WindowsTerminalDev_8wekyb3d8bbwe`，启动成功（窗口标题 PowerShell） |
+| 侧边栏方案 | ⚠️ §4 的"终端 pane"方案已被**自绘前端**取代，见 `docs/crt-frontend-plan.md`；终态要求：侧边栏必须在 CRT 屏内 |
 | 网络 | ⚠️ `github.com:443` **2026-11-02 实测可达**（前一天不通），vcpkg 因此能拉 registry |
+| 分支 | `crt-frontend`（从 `main@703ef7f` 切出，**未提交**，工作区只有 `?? src/crtfront/`） |
+| P0 管线证明 | ✅ D1 骨架窗口（`docs/images/d1-window.png`）、✅ W2 曲面零 C++（`docs/images/w2-curve.png`）、✅ D2 终端纹理接管（`docs/images/d2-terminal.png`）、🔄 D3 整窗合成（进行中） |
 
 ---
 
