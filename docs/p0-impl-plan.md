@@ -100,6 +100,8 @@
 | W2 限制 | 曲率只作用于终端 pane，标签栏/标题栏仍是 XAML → **整窗 CRT 必须自绘外壳** | 同上截图 |
 | W2 设置还原 | ✅ settings.json 字节级还原（哈希一致） | `.p0/w2-settings.original.json` |
 | D2 纹理接管 | ✅ 2026-11-02 21:34，`CRTFront.exe` 窗口内出现真实 AtlasEngine 终端文字，纹理来自 `ControlCore::SwapChainHandle()` → `SetContent` | `images/d2-terminal.png` |
+| D8 自绘标题栏 | ✅ 2026-11-03 01:17，`WS_POPUP` 无系统标题栏，标题+三键并入机壳，拖拽/最大化/缩放自管 | `.p0/d8-titlebar.png` |
+| D9–D12 机壳打磨 | ✅ 2026-11-03 02:0x，硬朗小圆角（5 DIP）、低频斑驳代替噪点、内外切角、底部亮边、下巴散热孔、电源键+LED | `images/d12-cabinet.png` |
 
 ### D2 的三个关键发现（后续必须遵守）
 

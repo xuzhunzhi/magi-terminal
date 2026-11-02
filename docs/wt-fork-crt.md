@@ -55,8 +55,8 @@
 | 运行验证 | ✅ 2026-11-02 20:57 直接跑 exe 会崩（0xc0000409，缺包身份）；改用 loose 注册：`Add-AppxPackage -Register src\cascadia\CascadiaPackage\bin\x64\Release\AppxManifest.xml`，包名 `WindowsTerminalDev_8wekyb3d8bbwe`，启动成功（窗口标题 PowerShell） |
 | 侧边栏方案 | ⚠️ §4 的"终端 pane"方案已被**自绘前端**取代，见 `docs/crt-frontend-plan.md`；终态要求：侧边栏必须在 CRT 屏内 |
 | 网络 | ⚠️ `github.com:443` **2026-11-02 实测可达**（前一天不通），vcpkg 因此能拉 registry |
-| 分支 | `crt-frontend`（从 `main@703ef7f` 切出，**未提交**，工作区只有 `?? src/crtfront/`） |
-| P0 管线证明 | ✅ D1 骨架窗口（`docs/images/d1-window.png`）、✅ W2 曲面零 C++（`docs/images/w2-curve.png`）、✅ D2 终端纹理接管（`docs/images/d2-terminal.png`）、🔄 D3 整窗合成（进行中） |
+| 分支 | `crt-frontend`（从 `main@703ef7f` 切出；已提交 `aa5f624`，`src/crtfront/` 全部入库） |
+| P0 管线证明 | ✅ D1 骨架、✅ W2 曲面零 C++、✅ D2 终端纹理接管、✅ D8 自绘标题栏、✅ D9–D12 机壳打磨（见 `.p0/d12.png` 与 `docs/images/d12-cabinet.png`） |
 
 ---
 
